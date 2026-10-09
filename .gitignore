@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+*.swp
+
+# Original full-size photos stay on your computer only.
+# The site uses the web-sized copies in assets/photos/web/.
+assets/photos/*
+!assets/photos/web/
+
+# Original portrait; the site uses assets/img/portrait-web.jpg
+assets/img/portrait.jpg
+
+# Original full-resolution paper figures
+assets/img/pubs/*-original.*

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photographs — Liuyang Bai</title>
+  <meta name="description" content="Photographs by Liuyang Bai.">
+  <meta name="theme-color" content="#F6F2EA">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/photos.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/gallery.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site-header label">
+    <a href="../">Liuyang <span class="surname">Bai</span> / Photographs</a>
+    <nav aria-label="Main">
+      <a href="../">Research</a>
+      <a href="./" aria-current="page">Photography</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="gallery-head">
+      <div>
+        <p class="label muted" data-photo-count></p>
+        <h1>Photographs</h1>
+      </div>
+      <p>Outside research, I enjoy photography as a way to explore the world from different perspectives.</p>
+    </section>
+
+    <div class="gallery" data-gallery data-base="../"></div>
+    <noscript><p>Turn on JavaScript to see the photographs.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 Liuyang Bai · Photographs may not be reused without permission · Designed &amp; built with Claude</span>
+    <span>Last updated <time data-last-updated>Oct 2026</time></span>
+  </footer>
+</div>
+
+<dialog class="lightbox" data-lightbox aria-label="Photo viewer">
+  <div class="lb-bar">
+    <span data-lb-index></span>
+    <button type="button" class="lb-btn" data-lb-close>Close ✕</button>
+  </div>
+  <div class="lb-stage"><img src="" alt=""></div>
+  <p class="lb-caption" style="margin: 0;"><span data-lb-place></span><span class="year" data-lb-year></span></p>
+  <button type="button" class="lb-btn lb-nav lb-prev" data-lb-prev aria-label="Previous photo">←</button>
+  <button type="button" class="lb-btn lb-nav lb-next" data-lb-next aria-label="Next photo">→</button>
+</dialog>
+</body>
+</html>
