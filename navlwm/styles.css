@@ -20,3 +20,25 @@
 .encoder-box small,.dynamics-box small,.method-small,.cost-readout div>span,.score-equation small{font-size:12px}
 
 .model-figure-section{padding-block:32px;margin-top:50px}.model-figure-section .model-figure{margin:0}.baselines{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}.baselines h3{margin-bottom:18px}.baselines table{margin-top:0}
+
+/* Consistent content edges and a balanced observation comparison. */
+.nav-inner{width:min(1120px,calc(100% - 64px))}
+.problem-grid{grid-template-columns:1fr 1fr;gap:54px;align-items:start}
+.problem-copy .observed-strip{padding-top:4px;margin-bottom:24px}
+.problem-copy .observed-strip figure{margin:0}
+.problem-copy .observed-strip figcaption{line-height:1.5}
+.problem-copy .visibility-presets{margin-top:4px}
+.problem-copy .control-hint{margin-bottom:0}
+.aligned-right{max-width:calc((100% - 54px)/2)}
+.model-figure-section{padding-block:48px}
+.model-figure-section .section-heading{margin-bottom:16px}
+.model-figure-section .section-intro{max-width:980px;margin-bottom:27px}
+.baselines th:first-child,.baselines td:first-child{padding-left:0}
+.baselines th:last-child,.baselines td:last-child{padding-right:0}
+@media(max-width:1050px){.problem-grid{gap:36px}.aligned-right{max-width:calc((100% - 36px)/2)}}
+@media(max-width:800px){.nav-inner{width:calc(100% - 40px)}.problem-grid{grid-template-columns:1fr;gap:26px}.problem-copy .observed-strip{max-width:600px;margin-bottom:22px}.aligned-right{max-width:600px}.model-figure-section{padding-block:36px}}
+@media(max-width:480px){.nav-inner{width:calc(100% - 32px)}.model-figure-section .section-intro{margin-bottom:20px}}
+
+.problem-copy .observed-strip{display:grid;grid-template-columns:1fr 18px 1fr 1fr;gap:12px;align-items:start}
+.problem-copy .observed-strip .strip-goal{max-width:none;margin-left:0}
+.problem-copy .observed-strip>span{align-self:center;padding-bottom:24px;text-align:center}
