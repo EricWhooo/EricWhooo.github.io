@@ -30,7 +30,7 @@
       <a id="arxiv-link" class="resource disabled" role="link" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span>arXiv</span><span class="resource-status">Preparing</span></a>
     </div>
     <div class="teaser-summary"><h2>TL;DR</h2>
-    <p class="hero-summary">An intermediate view can look unlike the goal and still bring the agent closer.<br class="desktop-break"> We learn explicit <span class="distance-text">distance</span> and <span class="collision-text">collision costs</span> to evaluate imagined actions.</p></div>
+    <p class="hero-summary">An intermediate view can look unlike the goal and still bring the agent closer.<br class="desktop-break"> We equip a JEPA-style world model with explicit <span class="distance-text">distance</span> and <span class="collision-text">collision costs</span> to evaluate imagined actions.</p></div>
   </section>
 
   <section class="container demo-section" id="demo" aria-labelledby="demo-title">
@@ -67,7 +67,7 @@
 
   <section class="section container model-figure-section" id="method" aria-labelledby="method-title">
     <div class="section-heading"><div><p class="eyebrow">Our method</p><h2 id="method-title">NavLWM</h2></div></div>
-    <p class="section-intro">NavLWM is a task-directed latent world model that imagines candidate action sequences and scores them with learned goal distance and collision risk, then executes the first action and replans.</p>
+    <p class="section-intro">NavLWM is a JEPA-style world model that predicts future visual representations from observation history and candidate actions. Learned distance and collision costs evaluate the imagined trajectories, guiding the agent to act and replan.</p>
     <img class="paper-figure model-figure" src="assets/architecture.svg" alt="NavLWM, a task-directed latent world model. Visual history and candidate actions condition latent dynamics. Goal distance and collision risk score the imagined rollouts for action selection." loading="lazy">
   </section>
 
