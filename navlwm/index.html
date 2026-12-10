@@ -41,8 +41,8 @@
         <div class="observations">
           <div class="observation-header"><span>What the agents see</span><div class="goal-thumbnail"><span>Goal image</span><img id="replay-goal" src="assets/progress-goal.jpg" alt="Goal image for this navigation episode" width="64" height="64"></div></div>
           <div class="camera-grid">
-            <article class="camera" id="camera-0"><h3><i class="method-line"></i><span class="method-name">L2</span></h3><div class="video-wrap"><video id="video-0" muted playsinline preload="metadata" poster="assets/progress-H_p-poster.jpg" aria-label="L2 first-person navigation replay"><source src="assets/progress-H_p.mp4" type="video/mp4"></video><span class="arrival-tag" hidden>Goal reached</span></div><div class="distance-reading"><span>Remaining distance</span><strong><span class="distance-value">4.36</span> <small>m</small></strong></div><p class="trajectory-status">Step 0</p></article>
-            <article class="camera" id="camera-1"><h3><i class="method-line"></i><span class="method-name">Distance</span></h3><div class="video-wrap"><video id="video-1" muted playsinline preload="metadata" poster="assets/progress-Q-poster.jpg" aria-label="Distance first-person navigation replay"><source src="assets/progress-Q.mp4" type="video/mp4"></video><span class="arrival-tag" hidden>Goal reached</span></div><div class="distance-reading"><span>Remaining distance</span><strong><span class="distance-value">4.36</span> <small>m</small></strong></div><p class="trajectory-status">Step 0</p></article>
+            <article class="camera" id="camera-0"><h3><i class="method-line"></i><span class="method-name">L2 Cost</span></h3><div class="video-wrap"><video id="video-0" muted playsinline preload="metadata" poster="assets/progress-H_p-poster.jpg" aria-label="L2 Cost first-person navigation replay"><source src="assets/progress-H_p.mp4" type="video/mp4"></video><span class="arrival-tag" hidden>Goal reached</span></div><div class="distance-reading"><span>Remaining distance</span><strong><span class="distance-value">4.36</span> <small>m</small></strong></div><p class="trajectory-status">Step 0</p></article>
+            <article class="camera" id="camera-1"><h3><i class="method-line"></i><span class="method-name">Distance Cost</span></h3><div class="video-wrap"><video id="video-1" muted playsinline preload="metadata" poster="assets/progress-Q-poster.jpg" aria-label="Distance Cost first-person navigation replay"><source src="assets/progress-Q.mp4" type="video/mp4"></video><span class="arrival-tag" hidden>Goal reached</span></div><div class="distance-reading"><span>Remaining distance</span><strong><span class="distance-value">4.36</span> <small>m</small></strong></div><p class="trajectory-status">Step 0</p></article>
           </div>
           <div class="demo-takeaway" id="demo-takeaway">Distance-guided planning leaves the initial space and reaches the goal in <strong>21 actions</strong>.</div>
         </div>
@@ -61,7 +61,7 @@
   </section>
 
   <section class="section container model-figure-section" id="method" aria-labelledby="method-title">
-    <div class="section-heading"><h2 id="method-title">NavLWM</h2></div>
+    <div class="section-heading"><div><p class="eyebrow">Our method</p><h2 id="method-title">NavLWM</h2></div></div>
     <p class="section-intro">NavLWM is a task-directed latent world model that imagines candidate action sequences and scores them with learned goal distance and collision risk, then executes the first action and replans.</p>
     <img class="paper-figure model-figure" src="assets/architecture.svg" alt="NavLWM, a task-directed latent world model. Visual history and candidate actions condition latent dynamics. Goal distance and collision risk score the imagined rollouts for action selection." loading="lazy">
   </section>
