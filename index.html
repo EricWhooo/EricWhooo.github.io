@@ -4,23 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Liuyang Bai</title>
-  <meta name="description" content="Liuyang Bai — CS undergraduate at NYU Shanghai working on world models and latent representations for prediction and planning.">
+  <meta name="description" content="Liuyang Bai, a Computer Science undergraduate at NYU Shanghai researching visual representation learning and latent world modeling.">
   <meta property="og:title" content="Liuyang Bai">
-  <meta property="og:description" content="World models, diffusion models, and compact latent representations of the visual world.">
+  <meta property="og:description" content="Visual representation learning and latent world modeling at NYU Shanghai.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#F6F2EA">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/playfair-display-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/js/photos.js" defer></script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
 <div class="wrap">
-
-  <header class="site-header label">
-    <a href="./">Liuyang <span class="surname">Bai</span> / Research</a>
+  <header class="site-header">
     <nav aria-label="Main">
       <a href="#news">News</a>
       <a href="#pubs">Publications</a>
@@ -29,46 +26,37 @@
   </header>
 
   <main>
-    <!-- ===== Name + portrait ===== -->
-    <section class="masthead">
-      <h1>Liuyang<br><span class="surname">Bai</span></h1>
-      <div class="portrait">
-        <!-- Web-sized copy of assets/img/portrait.jpg (800x1000) -->
-        <img src="assets/img/portrait-web.jpg" alt="Portrait of Liuyang Bai" width="800" height="1000">
+    <section class="intro" aria-labelledby="name">
+      <h1 id="name">Liuyang <span class="surname">Bai</span></h1>
+      <figure class="portrait">
+        <img src="assets/img/portrait-web.jpg" alt="Liuyang Bai on the Brooklyn Bridge" width="800" height="1000">
+        <figcaption>
+          <span class="cn-name" lang="zh-Hans"><span class="surname">白</span>柳阳</span>
+          <span class="pronunciation">[bye leo-young]</span>
+        </figcaption>
+      </figure>
+      <div class="bio">
+        <p class="lede">Hi! I'm a senior undergraduate in Computer Science at NYU&nbsp;Shanghai. My research interest lies in the intersection between <strong>visual representation learning</strong> and <strong>latent world modeling</strong>. In brief, I'm interested in building world models with spatial awareness that enable embodied agents to plan in the real world.</p>
+        <p class="secondary">Currently, I'm a research intern at the <a href="https://ai4ce.github.io/">AI4CE Lab</a>, NYU Tandon, with <a href="https://engineering.nyu.edu/faculty/chen-feng">Prof. Chen Feng</a>. Before that, I was fortunate to work with <a href="https://whongyi.github.io/">Prof. Hongyi Wen</a> on flow-based diffusion models, and <a href="https://cs.shanghai.nyu.edu/faculty/li-guo-guoli">Prof. Li Guo</a> on low-bitrate speech compression at NYU&nbsp;Shanghai.</p>
+        <p class="status">
+          I'm looking for <strong>CS MS or PhD positions starting Fall 2027</strong>.
+          <span class="invitation">If you think I'd be a good fit for your group, please feel free to reach out.</span>
+        </p>
+        <div class="contact">
+          <a href="mailto:lb4434@nyu.edu">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+            lb4434 [at] nyu.edu
+          </a>
+          <a href="https://scholar.google.com/citations?user=6mMfn7kAAAAJ&amp;hl=en">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m1 9 11-5 11 5-11 5zM5 11v6q7 5 14 0v-6M22.5 9v7"/></svg>
+            Google Scholar
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- ===== About ===== -->
-    <section class="intro">
-      <div class="intro-text">
-        <p class="lede">I'm a senior undergraduate in Computer Science at NYU Shanghai. My research interest lies in learning compact, semantically structured latent representations of the visual world and such latent representations that allow planning and prediction.</p>
-        <p class="secondary">Currently, I'm a research intern at the <a href="https://ai4ce.github.io/">AI4CE Lab</a>, NYU Tandon, with <a href="https://engineering.nyu.edu/faculty/chen-feng">Prof. Chen Feng</a>. Before that, I was fortunate to work with <a href="https://whongyi.github.io/">Prof. Hongyi Wen</a> on flow-based diffusion models, and <a href="https://cs.shanghai.nyu.edu/faculty/li-guo-guoli">Prof. Li Guo</a> on low-bitrate speech compression at NYU Shanghai.</p>
-        <div class="status">
-          <p>I'm looking for <strong>CS MS or PhD positions starting Fall 2027</strong>.</p>
-        </div>
-      </div>
-
-      <aside class="card" aria-label="Details">
-        <div>
-          <!-- Chinese name: put your surname in the first span (it is colored), given name after it -->
-          <p class="cn-name" lang="zh-Hans"><span class="surname">白</span>柳阳</p>
-          <p class="mono muted" style="margin: 8px 0 0; font-size: 13px;">Liuyang Bai</p>
-        </div>
-        <div class="card-block">
-          <p class="label">Affiliation</p>
-          <span>B.S. Computer Science, NYU Shanghai</span>
-        </div>
-        <div class="card-block links">
-          <p class="label">Contact</p>
-          <a href="mailto:lb4434@nyu.edu">lb4434 [at] nyu.edu</a>
-          <a href="https://scholar.google.com/citations?user=6mMfn7kAAAAJ&amp;hl=en">Google Scholar ↗</a>
-        </div>
-      </aside>
-    </section>
-
-    <!-- ===== News (newest first) ===== -->
-    <section class="section" id="news" aria-labelledby="news-h">
-      <h2 class="label" id="news-h" style="margin-bottom: 16px;">News</h2>
+    <section id="news" aria-labelledby="news-h">
+      <div class="section-head"><h2 id="news-h">News</h2></div>
       <ul class="news">
         <li><time datetime="2026-10">Oct 2026</time><p>This website is live. <span class="hello">Hello, world!</span></p></li>
         <li><time datetime="2026-07">Jul 2026</time><p>Our paper on decoder-side semantic conditioning for neural speech compression was accepted to <strong>APSIPA ASC 2026</strong>.</p></li>
@@ -76,79 +64,108 @@
       </ul>
     </section>
 
-    <!-- ===== Publications =====
-         Ordered by acceptance date, newest first.
-         data-selected="true"  → shown in both views
-         data-selected="false" → only shown when the switch is on "All"  -->
-    <section class="section" id="pubs" aria-labelledby="pubs-h">
+    <section id="pubs" aria-labelledby="pubs-h">
       <div class="section-head">
-        <h2 class="label" id="pubs-h">Publications<span class="count" data-pub-count aria-live="polite"></span></h2>
-        <div class="pub-tools">
-          <button type="button" class="switch" role="switch" aria-checked="false" data-pub-switch>
-            <span class="switch-label" data-for="selected" aria-hidden="true">Selected</span>
-            <span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span>
-            <span class="switch-label" data-for="all" aria-hidden="true">All</span>
-            <span class="visually-hidden">Show all publications</span>
-          </button>
-          <a class="mono" style="font-size: 13px;" href="https://scholar.google.com/citations?user=6mMfn7kAAAAJ&amp;hl=en">Scholar ↗</a>
-        </div>
+        <h2 id="pubs-h">Publications</h2>
+        <button class="pub-switch" type="button" role="switch" aria-checked="false"
+                aria-label="Show all publications" aria-controls="papers" hidden>
+          <span data-view="selected">Selected</span>
+          <span class="track" aria-hidden="true"></span>
+          <span data-view="all">All</span>
+        </button>
       </div>
 
-      <ol class="pubs" data-pubs data-view="selected">
-
+      <!-- Newest first. With JavaScript disabled all publications remain available. -->
+      <ol class="pubs" id="papers">
         <li class="pub" data-selected="true">
-          <div class="pub-inner"><article class="pub-body">
-            <div class="pub-thumb"><img src="assets/img/pubs/apsipa.jpg" alt="Model overview: a neural speech codec whose decoder is conditioned on quantized semantic features through FiLM layers" loading="lazy" width="1200" height="750"></div>
-            <div class="pub-text">
-              <p class="venue">APSIPA ASC 2026</p>
-              <h3 class="pub-title">Decoder-Side Semantic Conditioning for Low-Bitrate Neural Speech Compression</h3>
-              <p class="authors"><strong>L. Bai</strong>, W. Lu, L. Guo</p>
-              <p class="pub-links" style="margin: 0;"><a href="https://arxiv.org/abs/2512.21653">[Paper]</a><a href="assets/bib/bai2025decoder.bib">[BibTeX]</a></p>
-            </div>
-          </article></div>
+          <div class="pub-inner">
+            <article class="pub-body">
+              <a class="pub-thumb" href="assets/img/pubs/lora-scope.png" aria-label="Enlarge LoRA Scope overview">
+                <img src="assets/img/pubs/lora-scope.png" alt="LoRA Scope compares base and adapted generations to evaluate and retrieve LoRA models" width="1402" height="476" loading="lazy">
+              </a>
+              <div>
+                <p class="venue">preprint</p>
+                <h3>LoRA Scope: Semantic Change Probing for LoRA Search and Evaluation</h3>
+                <p class="authors">Y.&nbsp;Guo, Y.&nbsp;Ji, N.&nbsp;Lu, <strong>L.&nbsp;Bai</strong>, H.&nbsp;Liu, H.&nbsp;Wen</p>
+                <p class="pub-links"><a href="https://arxiv.org/abs/2612.14821v1">Paper</a></p>
+              </div>
+            </article>
+          </div>
         </li>
 
         <li class="pub" data-selected="true">
-          <div class="pub-inner"><article class="pub-body">
-            <div class="pub-thumb"><img src="assets/img/pubs/cvpr.jpg" alt="" loading="lazy" width="1200" height="750"></div>
-            <div class="pub-text">
-              <p class="venue">CVPR 2026 · Findings</p>
-              <h3 class="pub-title">From Navigation to Refinement: Revealing the Two-Stage Nature of Flow-based Diffusion Models through Oracle Velocity</h3>
-              <p class="authors">H. Liu, J. Liu, Y. Li, <strong>L. Bai</strong>, Y. Ji, Y. Guo, S. Wan, H. Wen</p>
-              <p class="pub-links" style="margin: 0;"><a href="https://arxiv.org/abs/2512.02826">[Paper]</a><a href="assets/bib/liu2025navigation.bib">[BibTeX]</a></p>
-            </div>
-          </article></div>
+          <div class="pub-inner">
+            <article class="pub-body">
+              <a class="pub-thumb" href="assets/img/pubs/apsipa.jpg" aria-label="Enlarge speech codec diagram">
+                <img src="assets/img/pubs/apsipa.jpg" alt="A speech codec conditions the decoder on quantized semantic features through FiLM layers" width="1200" height="750" loading="lazy">
+              </a>
+              <div>
+                <p class="venue">APSIPA ASC 2026</p>
+                <h3>Decoder-Side Semantic Conditioning for Low-Bitrate Neural Speech Compression</h3>
+                <p class="authors"><strong>L.&nbsp;Bai</strong>, W.&nbsp;Lu, L.&nbsp;Guo</p>
+                <p class="pub-links">
+                  <a href="https://arxiv.org/abs/2512.21653">Paper</a>
+                  <a href="assets/bib/bai2025decoder.bib">BibTeX</a>
+                </p>
+              </div>
+            </article>
+          </div>
+        </li>
+
+        <li class="pub" data-selected="true">
+          <div class="pub-inner">
+            <article class="pub-body">
+              <a class="pub-thumb" href="assets/img/pubs/cvpr.jpg" aria-label="Enlarge Oracle Velocity diagram">
+                <img src="assets/img/pubs/cvpr.jpg" alt="A dog image emerges over the navigation and refinement stages of flow-based diffusion" width="1168" height="918" loading="lazy">
+              </a>
+              <div>
+                <p class="venue">CVPR 2026 · Findings</p>
+                <h3>From Navigation to Refinement: Revealing the Two-Stage Nature of Flow-based Diffusion Models through Oracle Velocity</h3>
+                <p class="authors">H.&nbsp;Liu, J.&nbsp;Liu, Y.&nbsp;Li, <strong>L.&nbsp;Bai</strong>, Y.&nbsp;Ji, Y.&nbsp;Guo, S.&nbsp;Wan, H.&nbsp;Wen</p>
+                <p class="pub-links">
+                  <a href="https://arxiv.org/abs/2512.02826">Paper</a>
+                  <a href="https://maps-research.github.io/from-navigation-to-refinement/">Project</a>
+                  <a href="assets/bib/liu2025navigation.bib">BibTeX</a>
+                </p>
+              </div>
+            </article>
+          </div>
         </li>
 
         <li class="pub" data-selected="false">
-          <div class="pub-inner"><article class="pub-body">
-            <div class="pub-thumb"><img src="assets/img/pubs/fintrust.jpg" alt="" loading="lazy" width="1200" height="750"></div>
-            <div class="pub-text">
-              <p class="venue">EMNLP 2025 · Main</p>
-              <h3 class="pub-title">FinTrust: A Comprehensive Benchmark of Trustworthiness Evaluation in Finance Domain</h3>
-              <p class="authors">T. Hu, T. Hu, <strong>L. Bai</strong>, Y. Zhao, A. Cohan, C. Zhao</p>
-              <p class="pub-links" style="margin: 0;"><a href="https://aclanthology.org/2025.emnlp-main.512/">[Paper]</a><a href="https://aclanthology.org/2025.emnlp-main.512.bib">[BibTeX]</a></p>
-            </div>
-          </article></div>
+          <div class="pub-inner">
+            <article class="pub-body">
+              <a class="pub-thumb" href="assets/img/pubs/fintrust.jpg" aria-label="Enlarge FinTrust overview">
+                <img src="assets/img/pubs/fintrust.jpg" alt="FinTrust examples across seven dimensions of trustworthiness in finance" width="1210" height="568" loading="lazy">
+              </a>
+              <div>
+                <p class="venue">EMNLP 2025 · Main</p>
+                <h3>FinTrust: A Comprehensive Benchmark of Trustworthiness Evaluation in Finance Domain</h3>
+                <p class="authors">T.&nbsp;Hu, T.&nbsp;Hu, <strong>L.&nbsp;Bai</strong>, Y.&nbsp;Zhao, A.&nbsp;Cohan, C.&nbsp;Zhao</p>
+                <p class="pub-links">
+                  <a href="https://aclanthology.org/2025.emnlp-main.512/">Paper</a>
+                  <a href="https://github.com/HughieHu/FinTrust">GitHub</a>
+                  <a href="https://aclanthology.org/2025.emnlp-main.512.bib">BibTeX</a>
+                </p>
+              </div>
+            </article>
+          </div>
         </li>
-
       </ol>
     </section>
 
-    <!-- ===== Photography preview (photos come from assets/js/photos.js) ===== -->
-    <section class="section" aria-labelledby="photo-h">
-      <div class="section-head" style="margin-bottom: 24px;">
-        <h2 class="label" id="photo-h">Photography</h2>
-        <a class="label" href="photography/">All photographs →</a>
+    <section aria-labelledby="photo-h">
+      <div class="section-head">
+        <h2 id="photo-h">Photography</h2>
+        <a class="gallery-link" href="photography/" aria-label="View all photographs">View all <span aria-hidden="true">→</span></a>
       </div>
-      <div class="photo-strip" data-photo-strip data-base=""></div>
-      <noscript><p><a href="photography/">See photographs</a></p></noscript>
+      <div class="photo-strip" data-photo-strip></div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <span>© 2026 Liuyang Bai · Designed &amp; built with Claude</span>
-    <span>Last updated <time data-last-updated>Oct 2026</time></span>
+    <span>© 2026 Liuyang Bai</span>
+    <span>Designed &amp; built with Claude &amp; Codex</span>
   </footer>
 </div>
 </body>

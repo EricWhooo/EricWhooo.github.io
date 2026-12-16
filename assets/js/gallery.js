@@ -4,24 +4,20 @@
   var grid = document.querySelector("[data-gallery]");
   if (!grid || !window.PHOTOS) return;
 
-  var base = grid.dataset.base || "";
+  var base = "../assets/photos/web/";
   var visible = window.PHOTOS;
-
-  var countEl = document.querySelector("[data-photo-count]");
-  if (countEl) countEl.textContent = visible.length + " frames";
 
   /* ---- Grid */
   function render() {
     grid.innerHTML = "";
     visible.forEach(function (p, i) {
       var fig = document.createElement("figure");
-      fig.style.animationDelay = Math.min(i * 40, 400) + "ms";
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "frame";
       btn.setAttribute("aria-label", "View larger: " + p.place + ", " + p.year);
       var img = document.createElement("img");
-      img.src = base + "assets/photos/web/thumb/" + p.file;
+      img.src = base + "thumb/" + p.file;
       img.alt = p.alt || p.place;
       img.loading = "lazy";
       img.decoding = "async";
@@ -44,7 +40,7 @@
   function show(i) {
     at = (i + visible.length) % visible.length;
     var p = visible[at];
-    lbImg.src = base + "assets/photos/web/" + p.file;
+    lbImg.src = base + p.file;
     lbImg.alt = p.alt || p.place;
     lbPlace.textContent = p.place;
     lbYear.textContent = p.year;

@@ -7,9 +7,9 @@ index.html               主页
 photography/index.html   摄影页
 assets/css/style.css     所有样式（颜色、字体变量都在文件最上面的 :root 里）
 assets/js/photos.js      ← 照片清单（增删照片只需改这个文件）
-assets/js/main.js        Selected/All 开关、主页照片条、"Last updated"
+assets/js/main.js        Selected/All 筛选、主页照片条、照片说明
 assets/js/gallery.js     摄影页照片网格和大图浏览
-assets/img/              头像 portrait-web.jpg、论文配图 pubs/*.jpg、网站图标
+assets/img/              头像 portrait-web.jpg、论文配图 pubs/、网站图标
 assets/bib/              论文的 BibTeX 文件
 tools/web_photos.py      把原图转成网页用的尺寸
 assets/photos/           原图（只留在本地）；web/ 里是网页用的版本
@@ -36,20 +36,20 @@ python3 -m http.server 8000
 | 要改的 | 在哪里 |
 |---|---|
 | 简介和 MS/PhD 那段 | `class="intro"` 那一节 |
-| 导师、实验室、Scholar、GitHub 链接 | 把对应的 `href="#"` 换成真实网址 |
+| 导师、实验室、Scholar、GitHub 链接 | 修改对应的 `href` |
 | News | `<ul class="news">`，每条是一个 `<li>`，新的放在最上面 |
 | 头像 | `assets/img/portrait-web.jpg`（800×1000）。换头像时替换这个文件 |
-| 论文配图 | `assets/img/pubs/` 下的 `apsipa.jpg`、`cvpr.jpg`、`fintrust.jpg`（1200×750，16:10） |
+| 论文配图 | 放在 `assets/img/pubs/`，保留原比例。同步修改 `.pub-thumb` 的链接、图片地址、宽高和说明 |
 | 摄影页简介 | `photography/index.html` 里 `gallery-head` 下的那段话 |
 
 ### 论文
 
-每篇论文是 `<ol class="pubs">` 里的一个 `<li class="pub">`，按接收时间从新到旧排列。
+每篇论文是 `<ol class="pubs" id="papers">` 里的一个 `<li class="pub">`，按接收时间从新到旧排列。预印本按首次公开时间排列，标注为 `preprint`。
 
 - `data-selected="true"`：Selected 和 All 两种视图都显示
 - `data-selected="false"`：只在切换到 All 时显示（目前是 FinTrust）
 
-新增论文时，复制一整个 `<li class="pub" …> … </li>` 块再修改内容即可，"2 of 3" 这样的计数会自动更新。
+新增论文时，复制一整个 `<li class="pub" …> … </li>` 块再修改内容即可，只保留实际可用的链接。
 
 ## 3. 添加照片
 
@@ -68,7 +68,7 @@ python3 tools/web_photos.py
 { file: "kyoto-japan-2026.jpg", place: "Kyoto, Japan", year: "2026", featured: false, alt: "A short description of the photo" },
 ```
 
-`featured: true` 的前 4 张会出现在主页。
+`featured: true` 的前 4 张会出现在主页，预览统一裁成 5:4。摄影页的每张照片都在等大的白色方框内按原比例居中展示。横幅、竖幅和全景都只占一格，新增照片无需填写尺寸或调整布局。
 
 ## 4. 上传到 GitHub 并上线
 
@@ -101,7 +101,7 @@ git commit -m "Update news"
 git push
 ```
 
-一两分钟后网站会自动更新。页脚的 "Last updated" 会自动显示最近一次部署的月份。
+一两分钟后网站会自动更新。
 
 ### 可选：自定义域名
 
@@ -109,7 +109,7 @@ git push
 
 ## 5. 修改配色或字体
 
-`assets/css/style.css` 最上面的 `:root { … }` 集中了所有颜色（`--accent` 就是酒红色）和字体变量，改一处全站生效。
+`assets/css/style.css` 的 `:root` 定义了配色和字体。主色 `--accent` 是克莱因蓝，实验室和导师链接使用 NYU 紫罗兰色。英文标题和正文共用本地 Figtree 可变字体。浏览器图标在 `assets/img/favicon.svg`。
 
 ---
-Designed & built with Claude.
+Designed & built with Claude & Codex
