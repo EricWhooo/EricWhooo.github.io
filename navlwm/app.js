@@ -34,17 +34,17 @@
   const canvas = $('#trajectory-map'), ctx = canvas.getContext('2d');
   const slider = $('#replay-slider'), playButton = $('#play-replay');
   let caseKey = 'progress', currentCase = data.cases.progress, step = 0;
-  let playing = false, mapImage = new Image(), frameHandle = 0, switchToken = 0;
+  let playing = false, preview = true, mapImage = new Image(), frameHandle = 0, switchToken = 0;
   const copy = {
     progress: {
-      title: 'Progress beyond the current view',
-      description: 'The same start and image goal lead to different routes. Compare where each agent goes, what it sees, and how far it remains from the goal.',
-      takeaway: 'Distance-guided planning leaves the initial space and reaches the goal in <strong>21 actions</strong>.'
+      title: $('#demo-title').textContent,
+      description: $('#demo-description').textContent,
+      takeaway: $('#demo-takeaway').innerHTML
     },
     feasibility: {
       title: 'Making progress without getting stuck',
-      description: 'Distance brings the agent toward the goal. Collision risk helps it avoid spending its action budget on blocked forward motion.',
-      takeaway: 'Adding collision cost helps the agent pass the obstacle and reach the goal in <strong>44 actions</strong>.'
+      description: 'A promising route may still contain blocked actions. Predicting collision risk helps the agent avoid repeated attempts to move through an obstacle.',
+      takeaway: '<strong>Adding collision risk reduces blocked actions from 49 to 1.</strong> The agent arrives in 44 actions. Distance alone runs out of actions.'
     }
   };
 
@@ -113,8 +113,9 @@
   }
 
   function setPlaybackUI() {
-    $('span', playButton).textContent = playing ? 'Pause' : 'Play';
-    playButton.setAttribute('aria-label', playing ? 'Pause navigation replay' : 'Play navigation replay');
+    const replay = preview || step >= currentCase.maxStep;
+    $('span', playButton).textContent = playing ? 'Pause' : replay ? 'Replay' : 'Play';
+    playButton.setAttribute('aria-label', playing ? 'Pause navigation replay' : replay ? 'Replay from the start' : 'Play navigation replay');
     $('.play-icon', playButton).innerHTML = playing
       ? '<path d="M5 3h4v14H5zm6 0h4v14h-4z"/>'
       : '<path d="m6 3 11 7-11 7z"/>';
@@ -125,13 +126,14 @@
     cancelAnimationFrame(frameHandle); setPlaybackUI();
   }
 
-  function seek(target) {
+  function seek(target, isPreview = false) {
+    preview = isPreview;
     step = Math.max(0, Math.min(currentCase.maxStep, Math.round(target)));
     for (const v of videos) {
-      if (v.readyState >= 1) v.currentTime = step / data.fps;
-      else v.addEventListener('loadedmetadata', () => { v.currentTime = step / data.fps; }, { once: true });
+      v.currentTime = step / data.fps;
     }
     updateReadings();
+    setPlaybackUI();
   }
 
   function tick() {
@@ -148,7 +150,7 @@
   }
 
   async function play() {
-    if (step >= currentCase.maxStep) seek(0);
+    if (preview || step >= currentCase.maxStep) seek(0);
     $('#video-error').hidden = true;
     try {
       const token = switchToken;
@@ -185,7 +187,8 @@
       v.setAttribute('aria-label', `${track.name} first-person navigation replay`);
       v.load(); v.playbackRate = Number($('#playback-speed').value);
     });
-    updateReadings();
+    // Both comparisons open at the successful agent's arrival, before a full replay.
+    seek(currentCase.tracks[1].steps, true);
   }
 
   playButton.addEventListener('click', () => playing ? pause() : play());
