@@ -87,11 +87,11 @@
       <div><p class="eyebrow">Results</p><h2 id="results-title">Comparison with world-model baselines</h2></div>
       <span class="benchmark-label">200 navigation episodes across 34 Gibson scenes</span>
     </div>
-    <div class="baselines"><div class="table-scroll"><table><caption class="sr-only">Goal-arrival success and SPL on the same 200 Gibson episodes.</caption><thead><tr><th scope="col">Method</th><th scope="col">Weights</th><th scope="col">Success (%)</th><th scope="col">SPL</th></tr></thead><tbody><tr><td>RAE-NWM</td><td>Released</td><td>21.0</td><td>0.170</td></tr><tr><td>NWM</td><td>Released</td><td>23.5</td><td>0.148</td></tr><tr><td>LeWorldModel</td><td>Trained on our corpus</td><td>39.0</td><td>0.324</td></tr><tr><td>DINO-WM</td><td>Trained on our corpus</td><td>42.0</td><td>0.321</td></tr><tr class="ours-row"><td>NavLWM (Ours)</td><td>Trained on our corpus</td><td>71.0</td><td>0.560</td></tr></tbody></table></div></div>
+    <div class="baselines"><div class="table-scroll"><table><caption class="sr-only">Goal-arrival success and SPL on the same 200 Gibson episodes.</caption><thead><tr><th scope="col">Method</th><th scope="col">Weights</th><th scope="col">Success (%)&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better">↑</span></th><th scope="col">SPL</th></tr></thead><tbody><tr><td>RAE-NWM</td><td>Released</td><td>21.0</td><td>0.170</td></tr><tr><td>NWM</td><td>Released</td><td>23.5</td><td>0.148</td></tr><tr><td>LeWorldModel</td><td>Trained on our corpus</td><td>39.0</td><td>0.324</td></tr><tr><td>DINO-WM</td><td>Trained on our corpus</td><td>42.0</td><td>0.321</td></tr><tr class="ours-row"><td>NavLWM (Ours)</td><td>Trained on our corpus</td><td>71.0</td><td>0.560</td></tr></tbody></table></div></div>
     <h3 class="results-question">What do distance and collision contribute?</h3>
     <div class="results-grid">
       <div class="main-chart">
-        <h4>Goal-arrival success</h4>
+        <h4>Goal-arrival success&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better">↑</span></h4>
         <p class="chart-unit">Percentage of episodes</p>
         <div class="bar-chart" role="img" aria-label="Goal-arrival success. L2 40.5 percent, Distance 62.5 percent, Distance plus Collision 71 percent.">
           <div class="chart-grid"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0</span></div>
@@ -103,7 +103,7 @@
         </div>
       </div>
       <div class="main-chart">
-        <h4>Blocked-action rate</h4>
+        <h4>Blocked-action rate&nbsp;<span class="metric-direction" role="img" aria-label="Lower is better">↓</span></h4>
         <p class="chart-unit">Percentage of all executed actions</p>
         <div class="bar-chart" role="img" aria-label="Blocked-action rate. L2 50 percent, Distance 35.4 percent, Distance plus Collision 17.8 percent.">
           <div class="chart-grid"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0</span></div>
@@ -115,14 +115,16 @@
         </div>
       </div>
     </div>
+    <p class="results-insight">With distance guidance, the agent enters the goal region more often than with L2, yet it can still get stuck along the way. Predicting collision risk helps it avoid repeated attempts to move through an obstacle.</p>
     <div class="training-control">
       <h3>Distance in training and planning</h3>
-      <p class="chart-unit">Goal-arrival success</p>
+      <p class="chart-unit">Goal-arrival success&nbsp;<span class="metric-direction" role="img" aria-label="Higher is better">↑</span></p>
       <div class="training-steps">
         <div><span class="control-value">40.5%</span><strong>Visual prediction only</strong><span>L2 planning</span></div>
         <div><span class="control-value">51.5%</span><strong>+ Distance supervision</strong><span>L2 planning</span></div>
         <div><span class="control-value">62.5%</span><strong>+ Distance planning</strong><span>Same checkpoint as step 2</span></div>
       </div>
+      <p class="results-insight">Distance supervision helps even when the planner still uses L2. This suggests that learning distance improves the world model itself as well as how the planner ranks imagined routes.</p>
     </div>
   </section>
 
