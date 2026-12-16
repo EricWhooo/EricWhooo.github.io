@@ -55,7 +55,7 @@ img{display:block;max-width:100%;height:auto}svg{display:block}[hidden]{display:
 
 /* Paired replays keep the existing controls and measured trajectories. */
 .demo-section{padding-bottom:44px}
-.demo-section .section-intro,.model-figure-section .section-intro,.training-control p{text-wrap:balance}
+.demo-section .section-intro,.model-figure-section .section-intro{text-wrap:balance}
 .tabs{display:flex;justify-content:center;gap:12px;margin:0 auto 24px}
 .tabs button{font-size:16px;font-weight:600;line-height:1.4;padding:11px 22px;border-radius:6px;background:#f1eef5;color:#554769;border:1px solid #ded8e8;transition:filter .2s ease}
 .tabs button[aria-selected=true]{background:var(--lab-purple);border-color:transparent;color:#fff;box-shadow:0 3px 9px #4c1d951a}
@@ -117,30 +117,23 @@ img{display:block;max-width:100%;height:auto}svg{display:block}[hidden]{display:
 /* Method and results follow the template's centered academic sections. */
 .model-figure-section .section-intro{max-width:850px}.paper-figure{width:100%;background:#fff;margin:8px 0 0}
 .benchmark-label{font-size:14px;color:var(--muted)}
-.results-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;margin-top:32px}
-.main-chart h4,.result-reading h4{font-size:20px;line-height:1.3;color:var(--ink);font-weight:600;margin:0}
-.bar-chart{position:relative;margin-top:26px;height:280px;padding:0 10px 42px 38px}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:52px;margin-top:32px}
+.main-chart h4{font-size:20px;line-height:1.3;color:var(--ink);font-weight:600;margin:0}
+.chart-unit{font-size:14px;color:var(--muted);margin-top:5px}
+.bar-chart{position:relative;margin-top:32px;height:260px;padding:0 10px 42px 38px}
 .chart-grid{position:absolute;inset:0 0 42px 0;display:flex;flex-direction:column;justify-content:space-between}
 .chart-grid span{font-size:12px;color:#777;position:relative;height:0;line-height:0}
 .chart-grid span:after{content:'';height:1px;background:#e8e8e8;position:absolute;left:38px;right:0;top:0}
 .bar-columns{position:relative;display:flex;align-items:flex-end;justify-content:space-around;height:100%;gap:24px}
 .bar-column{position:relative;height:100%;flex:1;max-width:105px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column}
-.bar{height:var(--value);width:100%;border-radius:3px 3px 0 0;flex-shrink:0;position:relative}
+.bar{height:calc(var(--value) * 100% / 80);width:100%;border-radius:3px 3px 0 0;flex-shrink:0;position:relative}
 .l2-bar{background:var(--l2)}.distance-bar{background:var(--distance)}.collision-bar{background:var(--collision)}
-.bar-value{font-size:24px;line-height:1.3;margin-bottom:6px;font-weight:600}.bar-value>span{font-size:14px;font-weight:400;margin-left:2px}
+.bar-value{font-size:24px;line-height:1.3;margin-bottom:6px;padding-inline:5px;background:var(--paper);font-weight:600}.bar-value>span{font-size:14px;font-weight:400;margin-left:2px}
 .bar-label{position:absolute;top:calc(100% + 9px);font-size:14px;text-align:center;line-height:1.4;width:120px}
-.result-reading>p{font-size:16px;line-height:1.75;margin-top:16px}
-.blocked-comparison{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.blocked-comparison>span{font-size:14px;color:var(--muted)}
-.blocked-comparison>div{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:7px}
-.blocked-comparison strong{font-size:38px;line-height:1.3;font-weight:600}.blocked-comparison strong.collision-text{color:var(--blue-ink)}
-.blocked-comparison small{font-size:19px;font-weight:400}.blocked-comparison>div>span{color:#999;font-size:26px}
-.blocked-comparison p{display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:var(--muted)}
-.result-reading .figure-note{font-size:13px;text-align:left;margin-top:12px}
 .results-question,.training-control{margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
 .results-question{font-size:24px;text-align:center;text-wrap:balance}
-.training-control>div:first-child{text-align:center;max-width:800px;margin:auto}
-.training-control h3{font-size:24px;line-height:1.35;margin-bottom:14px}.training-control p{font-size:16px;line-height:1.75}
+.training-control{text-align:center}
+.training-control h3{font-size:24px;line-height:1.35}
 .training-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:26px;background:#f5f5f5;padding:24px 30px;border-radius:10px}
 .training-steps>div{position:relative;text-align:center;display:flex;flex-direction:column;gap:6px}
 .training-steps>div:not(:last-child):after{position:absolute;content:'→';right:-24px;top:14px;color:#9c91ad;font-size:22px}
@@ -168,7 +161,7 @@ footer>span{color:var(--muted)}.noscript-note{text-align:center;padding:15px;bac
   .problem-grid{grid-template-columns:1fr;gap:26px}.problem-copy{text-align:left}
   .observed-strip{max-width:560px;margin:24px auto}.visibility-presets{justify-content:center}
   .problem-copy .control-hint{text-align:center}.visibility-block{width:100%;max-width:580px;margin:auto}
-  .results-grid{grid-template-columns:1fr;gap:32px}.main-chart,.result-reading{width:100%;max-width:580px;margin:auto}
+  .results-grid{grid-template-columns:1fr;gap:32px}.main-chart{width:100%;max-width:580px;margin:auto}
   .training-steps{padding:24px 18px;gap:22px}.training-steps>div:not(:last-child):after{right:-20px}
 }
 @media(max-width:480px){
@@ -188,7 +181,7 @@ footer>span{color:var(--muted)}.noscript-note{text-align:center;padding:15px;bac
   .map-legend{gap:16px}.problem-copy p{text-align:left}.observed-strip{gap:8px;grid-template-columns:1fr 12px 1fr 1fr}
   .observed-strip figcaption{font-size:12px}.view-label{font-size:12px}
   .bar-columns{gap:20px}.bar-label{font-size:13px;width:96px}.bar-value{font-size:22px}.bar-chart{height:265px}
-  .blocked-comparison strong{font-size:34px}.training-control h3,.results-question{font-size:23px}
+  .training-control h3,.results-question{font-size:23px}
   .training-steps{padding:20px 8px;gap:14px}.control-value{font-size:25px}.training-steps strong{font-size:13px}
   .training-steps>div>span:last-child{font-size:12px}.training-steps>div:not(:last-child):after{right:-14px;font-size:17px}
   table{font-size:14px;min-width:440px}th,td{padding:10px 12px}.citation-section pre{padding:18px}

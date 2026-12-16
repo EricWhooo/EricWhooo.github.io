@@ -89,17 +89,39 @@
     </div>
     <div class="baselines"><div class="table-scroll"><table><caption class="sr-only">Goal-arrival success and SPL on the same 200 Gibson episodes.</caption><thead><tr><th scope="col">Method</th><th scope="col">Weights</th><th scope="col">Success (%)</th><th scope="col">SPL</th></tr></thead><tbody><tr><td>RAE-NWM</td><td>Released</td><td>21.0</td><td>0.170</td></tr><tr><td>NWM</td><td>Released</td><td>23.5</td><td>0.148</td></tr><tr><td>LeWorldModel</td><td>Trained on our corpus</td><td>39.0</td><td>0.324</td></tr><tr><td>DINO-WM</td><td>Trained on our corpus</td><td>42.0</td><td>0.321</td></tr><tr class="ours-row"><td>NavLWM (Ours)</td><td>Trained on our corpus</td><td>71.0</td><td>0.560</td></tr></tbody></table></div></div>
     <h3 class="results-question">What do distance and collision contribute?</h3>
-    <div class="results-grid"><div class="main-chart"><h4>Goal-arrival success</h4><div class="bar-chart" role="img" aria-label="Goal-arrival success. L2 40.5 percent, Distance 62.5 percent, Distance plus Collision 71 percent."><div class="chart-grid"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0</span></div><div class="bar-columns"><div class="bar-column"><span class="bar-value">40.5<span>%</span></span><div class="bar l2-bar" style="--value:50.625%"></div><span class="bar-label">L2</span></div><div class="bar-column"><span class="bar-value">62.5<span>%</span></span><div class="bar distance-bar" style="--value:78.125%"></div><span class="bar-label">Distance</span></div><div class="bar-column"><span class="bar-value">71.0<span>%</span></span><div class="bar collision-bar" style="--value:88.75%"></div><span class="bar-label">Distance<br>+ Collision</span></div></div></div></div>
-      <div class="result-reading"><h4>Progress and feasibility</h4><p>Learning and planning with distance raises success by <strong>22.0 percentage points</strong> over L2. Adding collision risk contributes another <strong>8.5 points</strong> and cuts the blocked-action rate nearly in half.</p><div class="blocked-comparison"><span>Blocked-action rate</span><div><strong>35.4<small>%</small></strong><span aria-hidden="true">→</span><strong class="collision-text">17.8<small>%</small></strong></div><p>Distance <span>Distance + Collision</span></p></div><p class="figure-note">Blocked-action rate uses all executed actions as the denominator.</p></div></div>
-    <div class="training-control">
-      <div>
-        <h3>How do explicit costs improve the world model?</h3>
-        <p>Distance supervision improves navigation even when planning still uses L2. With the same trained model, switching from L2 to the learned distance cost adds another <strong>11 percentage points</strong>.</p>
+    <div class="results-grid">
+      <div class="main-chart">
+        <h4>Goal-arrival success</h4>
+        <p class="chart-unit">Percentage of episodes</p>
+        <div class="bar-chart" role="img" aria-label="Goal-arrival success. L2 40.5 percent, Distance 62.5 percent, Distance plus Collision 71 percent.">
+          <div class="chart-grid"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0</span></div>
+          <div class="bar-columns">
+            <div class="bar-column"><span class="bar-value">40.5<span>%</span></span><div class="bar l2-bar" style="--value:40.5"></div><span class="bar-label">L2</span></div>
+            <div class="bar-column"><span class="bar-value">62.5<span>%</span></span><div class="bar distance-bar" style="--value:62.5"></div><span class="bar-label">Distance</span></div>
+            <div class="bar-column"><span class="bar-value">71.0<span>%</span></span><div class="bar collision-bar" style="--value:71"></div><span class="bar-label">Distance<br>+ Collision</span></div>
+          </div>
+        </div>
       </div>
+      <div class="main-chart">
+        <h4>Blocked-action rate</h4>
+        <p class="chart-unit">Percentage of all executed actions</p>
+        <div class="bar-chart" role="img" aria-label="Blocked-action rate. L2 50 percent, Distance 35.4 percent, Distance plus Collision 17.8 percent.">
+          <div class="chart-grid"><span>80%</span><span>60%</span><span>40%</span><span>20%</span><span>0</span></div>
+          <div class="bar-columns">
+            <div class="bar-column"><span class="bar-value">50.0<span>%</span></span><div class="bar l2-bar" style="--value:50"></div><span class="bar-label">L2</span></div>
+            <div class="bar-column"><span class="bar-value">35.4<span>%</span></span><div class="bar distance-bar" style="--value:35.4"></div><span class="bar-label">Distance</span></div>
+            <div class="bar-column"><span class="bar-value">17.8<span>%</span></span><div class="bar collision-bar" style="--value:17.8"></div><span class="bar-label">Distance<br>+ Collision</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="training-control">
+      <h3>Distance in training and planning</h3>
+      <p class="chart-unit">Goal-arrival success</p>
       <div class="training-steps">
         <div><span class="control-value">40.5%</span><strong>Visual prediction only</strong><span>L2 planning</span></div>
         <div><span class="control-value">51.5%</span><strong>+ Distance supervision</strong><span>L2 planning</span></div>
-        <div><span class="control-value">62.5%</span><strong>+ Distance planning</strong><span>Same checkpoint</span></div>
+        <div><span class="control-value">62.5%</span><strong>+ Distance planning</strong><span>Same checkpoint as step 2</span></div>
       </div>
     </div>
   </section>
