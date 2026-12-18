@@ -44,7 +44,7 @@ python3 -m http.server 8000
 
 ### 论文
 
-每篇论文是 `<ol class="pubs" id="papers">` 里的一个 `<li class="pub">`，按接收时间从新到旧排列。预印本按首次公开时间排列，标注为 `preprint`。
+每篇论文是 `<ol class="pubs" id="papers">` 里的一个 `<li class="pub">`，按接收时间从新到旧排列。预印本按首次公开时间排列，标注为 `Preprint`。
 
 - `data-selected="true"`：Selected 和 All 两种视图都显示
 - `data-selected="false"`：只在切换到 All 时显示（目前是 FinTrust）
